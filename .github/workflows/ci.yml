@@ -41,7 +41,14 @@ jobs:
           const fs = require('node:fs');
           const report = JSON.parse(fs.readFileSync('pack.json', 'utf8'))[0];
           const paths = new Set(report.files.map((file) => file.path));
-          for (const required of ['dist/index.js', 'dist/index.d.ts']) {
+          for (const required of ['dist/index.js', 'dist/index.mjs', 'dist/index.d.ts']) {
             if (!paths.has(required)) throw new Error(`Missing ${required} from package`);
           }
           NODE
+
+      - name: Verify package consumers
+        shell: bash
+        run: |
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          package_file="$RUNNER_TEMP/$(node -p "require('./package.json').name + '-' + require('./package.json').version + '.tgz'")"
+          node scripts/verify-consumer-fixtures.mjs "$package_file"
