@@ -8,6 +8,7 @@ import type { Rule } from 'antd/es/form';
  * - At least one lowercase letter
  * - At least one number
  * - At least one special character (!@#$%^&*)
+ * - Other characters are allowed after those requirements are met
  *
  * @param message optional custom error message
  * @returns AntD Rule

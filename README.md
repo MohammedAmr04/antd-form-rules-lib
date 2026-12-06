@@ -82,6 +82,8 @@ export default function RegisterForm() {
 - `numberRange(min, max, message?)` — Number range validation
 - `url(message?)` — URL validation
 
+`numberRange` is intended for numeric controls such as Ant Design's `InputNumber`. A text `Input` supplies a string value, so use a transform or a numeric control when a number rule is required. `strongPassword` requires at least eight characters, one uppercase letter, one lowercase letter, one digit, and one of `!@#$%^&*`.
+
 > See [src/rules/](src/rules/) for all available rules and their options.
 
 ### Core Functions

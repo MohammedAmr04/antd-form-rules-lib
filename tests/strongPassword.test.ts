@@ -21,4 +21,20 @@ describe('strongPassword rule', () => {
     const rule = strongPassword('Custom error') as RuleObject;
     expect(rule.message).toBe('Custom error');
   });
+
+  it('should accept a password meeting every policy requirement', () => {
+    const rule = strongPassword() as RuleObject;
+    expect(rule.pattern?.test('Abcdef1!')).toBe(true);
+  });
+
+  it('should reject passwords missing one policy requirement', () => {
+    const rule = strongPassword() as RuleObject;
+    const pattern = rule.pattern as RegExp;
+
+    expect(pattern.test('Abc1!')).toBe(false);
+    expect(pattern.test('abcdefg1!')).toBe(false);
+    expect(pattern.test('ABCDEFG1!')).toBe(false);
+    expect(pattern.test('Abcdefgh!')).toBe(false);
+    expect(pattern.test('Abcdefg1')).toBe(false);
+  });
 });

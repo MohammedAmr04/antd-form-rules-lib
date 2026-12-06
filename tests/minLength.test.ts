@@ -16,4 +16,9 @@ describe('minLength rule', () => {
     const rule = minLength(4, 'Custom error message') as RuleObject;
     expect(rule.message).toBe('Custom error message');
   });
+
+  it('should reject negative and fractional bounds', () => {
+    expect(() => minLength(-1)).toThrow('minLength must be a non-negative integer');
+    expect(() => minLength(1.5)).toThrow('minLength must be a non-negative integer');
+  });
 });

@@ -28,4 +28,12 @@ describe('numberRange rule', () => {
     expect(rule.min).toBe(5);
     expect(rule.max).toBe(5);
   });
+
+  it('should reject non-finite bounds and an inverted range', () => {
+    expect(() => numberRange(10, 1)).toThrow('numberRange min must be less than or equal to max');
+    expect(() => numberRange(Number.NaN, 10)).toThrow('numberRange bounds must be finite numbers');
+    expect(() => numberRange(0, Number.POSITIVE_INFINITY)).toThrow(
+      'numberRange bounds must be finite numbers',
+    );
+  });
 });

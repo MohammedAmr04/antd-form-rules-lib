@@ -21,4 +21,9 @@ describe('maxLength rule', () => {
     const rule = maxLength(0) as RuleObject;
     expect(rule.max).toBe(0);
   });
+
+  it('should reject negative and fractional bounds', () => {
+    expect(() => maxLength(-1)).toThrow('maxLength must be a non-negative integer');
+    expect(() => maxLength(1.5)).toThrow('maxLength must be a non-negative integer');
+  });
 });
