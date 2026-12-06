@@ -49,7 +49,7 @@ export default validationConfig;
 ```tsx
 // app.tsx
 import { configValidation } from 'antd-form-rules-lib';
-import { validationConfig } from './components/configValidation';
+import validationConfig from './components/configValidation';
 
 const App = () => {
   configValidation(validationConfig);
