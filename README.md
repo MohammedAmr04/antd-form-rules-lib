@@ -33,49 +33,31 @@ yarn add antd-form-rules-lib
 Create a config file (e.g. `validationConfig.ts`):
 
 ```ts
-import { strongPassword, email, required } from 'antd-form-rules-lib';
-import type { ValidationConfig } from 'antd-form-rules-lib';
+import { createValidation, strongPassword, email, required } from 'antd-form-rules-lib';
 
-const validationConfig: ValidationConfig = {
-  email: { rules: [required(), email()] },
-  password: { rules: [required(), strongPassword()] },
-};
+export const validation = createValidation({
+  email: [required(), email()],
+  password: [required(), strongPassword()],
+});
 
-export default validationConfig;
 ```
 
-### 2. Set Up Global Validation (App or Form Init)
-
-```tsx
-// app.tsx
-import { configValidation } from 'antd-form-rules-lib';
-import validationConfig from './components/configValidation';
-
-const App = () => {
-  configValidation(validationConfig);
-
-  return <div>App</div>;
-};
-
-export default App;
-```
-
-### 3. Use getValidation in Your Form
+### 2. Use the typed rules in your form
 
 ```tsx
 import { Form, Input } from 'antd';
-import { getValidation } from 'antd-form-rules-lib';
+import { validation } from './validationConfig';
 
 export default function RegisterForm() {
   return (
     <Form>
-      <Form.Item label="Email" name="email" rules={getValidation('email')}>
+      <Form.Item label="Email" name="email" rules={validation.get('email')}>
         <Input />
       </Form.Item>
       <Form.Item
         label="Password"
         name="password"
-        rules={getValidation('password')}
+        rules={validation.get('password')}
       >
         <Input.Password />
       </Form.Item>
@@ -96,7 +78,7 @@ export default function RegisterForm() {
 - `maxLength(max, message?)` — Maximum string length
 - `pattern(regex, message)` — Custom regex validation
 - `strongPassword(message?)` — Strong password enforcement
-- `confirmPassword(form, fieldName, message?)` — Password confirmation
+- `matchesField(fieldName, message?)` — Matches another field in the same form
 - `numberRange(min, max, message?)` — Number range validation
 - `url(message?)` — URL validation
 
@@ -104,8 +86,19 @@ export default function RegisterForm() {
 
 ### Core Functions
 
-- `configValidation(config)` — Register global validation config
-- `getValidation(field, extraRules?)` — Get rules for a field (with optional extra rules)
+- `createValidation(config)` — Create an isolated typed rule accessor
+
+For cross-field rules, add the referenced field to `Form.Item`'s `dependencies` so Ant Design revalidates when it changes:
+
+```tsx
+<Form.Item
+  name="passwordConfirmation"
+  dependencies={['password']}
+  rules={[matchesField('password')]}
+>
+  <Input.Password />
+</Form.Item>
+```
 
 ---
 

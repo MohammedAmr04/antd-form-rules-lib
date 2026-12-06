@@ -35,6 +35,7 @@
   },
   "homepage": "https://github.com/MohammedAmr04/antd-form-rules-lib#readme",
   "devDependencies": {
+    "@testing-library/react": "^16.3.3",
     "@types/jest": "^30.0.0",
     "@types/react": "^19.1.12",
     "@typescript-eslint/eslint-plugin": "^7.0.0",
@@ -43,6 +44,7 @@
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^9.1.2",
     "jest": "^30.1.1",
+    "jest-environment-jsdom": "^30.5.2",
     "prettier": "^3.3.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
